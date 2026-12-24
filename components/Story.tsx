@@ -88,10 +88,6 @@ export function Gallery() {
   const photos = [...scenes, ...added];
   const add = (files: FileList | null) =>
     setAdded((a) => [...a, ...Array.from(files ?? []).map((f) => ({ src: URL.createObjectURL(f), caption: f.name.replace(/\.[^.]+$/, "") }))]);
-  // const art = (i: number) =>
-  //   photos[i].src
-  //     ? <img src={photos[i].src} alt={photos[i].caption} loading="lazy" className="aspect-square w-full object-cover" />
-  //     : <span className={`scene scene-${i % 3}`} role="img" aria-label="Illustration">{scenes[i % scenes.length]}</span>;
   const art = (i: number) => (
   <img
     src={photos[i].src}

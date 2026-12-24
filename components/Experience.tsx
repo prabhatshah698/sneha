@@ -64,9 +64,7 @@ export default function Experience() {
           <Hero onSecret={() => setSecret(true)} />
           <Letter />
           <Gallery />
-          {/* <Gifts /> */}
           <CatchGame />
-          {/* <Playroom /> */}
           <ScratchCard />
           <Wishes />
           <Lanterns />

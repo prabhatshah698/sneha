@@ -82,13 +82,31 @@ export function ScratchCard() {
     if (clear / (data.length / 64) > 0.45) setDone(true);
   };
 
+
   return (
     <section id="scratch" className="bg-berry px-5 py-24 text-center text-cream">
       <Reveal><h2 className="title">Hidden Under The Snow ❄️</h2></Reveal>
-      <div className="paper relative mx-auto grid aspect-[2/1] max-w-lg place-items-center overflow-hidden white-space: pre-line;">
-        <p className="hand">{site.scratchMessage}</p>
-        {!done && <canvas ref={ref} width={600} height={300} aria-hidden="true" className="absolute inset-0 h-full w-full cursor-grab touch-none rounded-2xl" onPointerDown={scratch} onPointerMove={scratch} onPointerUp={check} onPointerLeave={check} />}
-      </div>
+      <div className="paper relative mx-auto grid min-h-[260px] w-full max-w-lg place-items-center overflow-hidden rounded-2xl px-6 py-8 sm:min-h-[300px]">
+
+  <p className="hand w-full whitespace-pre-line break-words text-center leading-relaxed">
+    {site.scratchMessage}
+  </p>
+
+  {!done && (
+    <canvas
+      ref={ref}
+      width={600}
+      height={300}
+      aria-hidden="true"
+      className="absolute inset-0 h-full w-full cursor-grab touch-none rounded-2xl"
+      onPointerDown={scratch}
+      onPointerMove={scratch}
+      onPointerUp={check}
+      onPointerLeave={check}
+    />
+  )}
+
+</div>
       {!done && <button className="mt-4 cursor-pointer underline" onClick={() => setDone(true)}>Reveal it for me</button>}
       <Burst shot={done ? 1 : 0} symbols={["💛", "❄️", "✨"]} />
     </section>
