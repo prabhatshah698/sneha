@@ -7,7 +7,7 @@ import { Bouquet } from "./Bouquet";
 import { CursorSparkles, Snow } from "./Effects";
 import { Entrance } from "./Opening";
 import { Gallery, Hero, Letter } from "./Story";
-import { Finale, Gifts, Playroom, Wishes } from "./Fun";
+import { Finale, Wishes } from "./Fun";
 
 export default function Experience() {
   const [entered, setEntered] = useState(false);
